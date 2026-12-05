@@ -1411,7 +1411,7 @@ power_overlap(
 ::: {.examplebox}
 A specialty coffee roaster's house espresso has scored a long-run average of **7.0** on a 10-point flavour scale. A new blend is developed, and the roaster will switch only if it truly scores higher. If the new blend's true mean score is $\mu=8.1$, will a 5% test reliably detect the improvement?
 
-A panel of $n=10$ trained graders scores the new blend; from years of calibration, grader scores have $\sigma=1$.
+A panel of $n=10$ trained graders scores the new blend; from years of calibration, grader scores have $\sigma=1$. Individual scores are assumed to be independent and approximately normally distributed, so $\bar{x}\sim N(\mu,\sigma^2/n)$ exactly.
 :::
 
 ::: {.notebox .fragment}
@@ -1543,7 +1543,7 @@ On the power curve for a one-sided test, what happens to the power as the true m
 
 ::: {.slide-stack}
 ::: {.card}
-A pharmaceutical filling machine should dispense $\mu_0=300$ mg of active drug per vial, with **known** $\sigma=3$ mg from the validated assay. A routine quality check tests only $n=6$ vials — will a 5% test catch a machine that has drifted to a true mean of $\mu=299$ mg?
+A pharmaceutical filling machine should dispense $\mu_0=300$ mg of active drug per vial, with **known** $\sigma=3$ mg from the validated assay. A routine quality check tests only $n=6$ vials — will a 5% test catch a machine that has drifted to a true mean of $\mu=299$ mg? (Individual fill amounts are assumed to be independent and approximately normally distributed.)
 $$H_0:\mu = 300 \qquad H_a:\mu<300 \qquad (\alpha=0.05)$$
 :::
 
@@ -1697,7 +1697,7 @@ html`<div class="power-plot-row">
 :::: {.two-col-wide}
 ::: {.col}
 ::: {.examplebox}
-A data centre keeps its server hall at $\mu_0=22$°C. Too **hot** and the servers overheat and fail; too **cold** and the cooling bill climbs for no benefit. Each day the monitoring system samples $n=16$ sensor readings; from the sensors' calibration, $\sigma=2$°C. If the cooling has truly drifted to $\mu=23$°C, how likely is the daily check to flag it?
+A data centre keeps its server hall at $\mu_0=22$°C. Too **hot** and the servers overheat and fail; too **cold** and the cooling bill climbs for no benefit. Each day the monitoring system samples $n=16$ sensor readings; from the sensors' calibration, $\sigma=2$°C. Individual readings are assumed independent and approximately normally distributed. If the cooling has truly drifted to $\mu=23$°C, how likely is the daily check to flag it?
 :::
 
 ::: {.notebox .fragment}
@@ -2232,7 +2232,7 @@ A streaming platform claims $90\%$ of viewers finish episode 1. Researchers susp
 
 ::: {.warnbox .fragment}
 <span class="label">The question</span>
-How does the power to detect this 5-point drop change as the sample grows from $n=50$ to $n=200$?
+How does the power to detect this 5-point drop change as the sample grows from $n=50$ to $n=200$? (Powers below are **normal-approximation** values; at $n=50$ the expected failure count $n(1-p_0)=5$ is below the usual threshold of 10, so treat these as approximate.)
 :::
 :::
 
@@ -2297,7 +2297,7 @@ $$n\approx 252.2 \;\Rightarrow\; \boxed{n=253}$$
 :::
 
 ::: {.thinkbox .fragment}
-Detecting a modest 5-point drop with 80% power takes **253 viewers**, far more than the 50-200 above. Smaller effects always demand larger samples.
+Detecting a modest 5-point drop with 80% power takes **253 viewers** (normal approximation), far more than the 50-200 above. Smaller effects always demand larger samples. At $n=253$ the exact binomial power is approximately $0.781$, slightly below the nominal $0.80$ target.
 :::
 :::
 

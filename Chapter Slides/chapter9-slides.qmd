@@ -4556,7 +4556,7 @@ y <- c(0.6, 1.0, 1.4, 1.5, 2.1, 2.4)
 model <- lm(y ~ x)
 a <- anova(model)
 
-round(a, 3)
+print(a, digits = 3)
 
 cat("\nSST =", round(sum(a$`Sum Sq`), 3))
 cat("\nR-squared =", round(summary(model)$r.squared, 3), "\n")
@@ -4577,7 +4577,7 @@ y <- c(12, 22, 18, 36, 31, 50)
 model <- lm(y ~ x)
 a <- anova(model)
 
-round(a, 3)
+print(a, digits = 3)
 
 cat("\nSST =", round(sum(a$`Sum Sq`), 3))
 cat("\nR-squared =", round(summary(model)$r.squared, 3), "\n")
@@ -5102,7 +5102,7 @@ y <- c(
 
 model <- lm(y ~ x)
 
-round(summary(model)$coefficients, 3)
+printCoefmat(summary(model)$coefficients, digits = 3)
 round(confint(model), 3)
 ```
 :::
@@ -5124,7 +5124,7 @@ y <- c(
 
 model <- lm(y ~ x)
 
-round(summary(model)$coefficients, 3)
+printCoefmat(summary(model)$coefficients, digits = 3)
 round(confint(model), 3)
 ```
 :::
@@ -5431,7 +5431,7 @@ y <- c(32, 27, 30, 23, 26, 20)
 model <- lm(y ~ x)
 a <- anova(model)
 
-round(a, 3)
+print(a, digits = 3)
 
 cat("\nTotal SS =", round(sum(a$`Sum Sq`), 3), "\n")
 ```
@@ -5451,7 +5451,7 @@ y <- c(42, 68, 55, 76, 61, 70)
 model <- lm(y ~ x)
 a <- anova(model)
 
-round(a, 3)
+print(a, digits = 3)
 
 cat("\nTotal SS =", round(sum(a$`Sum Sq`), 3), "\n")
 ```

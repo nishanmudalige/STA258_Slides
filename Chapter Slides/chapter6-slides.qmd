@@ -298,6 +298,14 @@ test_dropdown <- function() {
     var dsel = mk('Type of test:', [{v:'z',t:'Z test'},{v:'t',t:'t test'},{v:'chisq',t:'Chi-square test'},{v:'F',t:'F test'}], 't');
     var tsel = mk('Alternative:', [{v:'left',t:'Left-tailed'},{v:'right',t:'Right-tailed'},{v:'both',t:'Two-tailed'}], 'right');
     wrap.appendChild(dsel.lab); wrap.appendChild(tsel.lab);
+    var statLab = document.createElement('label');
+    statLab.style.cssText='display:inline-flex;align-items:center;gap:6px;color:#004d40;font-weight:700;font-family:Arial,sans-serif;font-size:15px;';
+    statLab.appendChild(document.createTextNode('Test statistic:'));
+    var statInput = document.createElement('input');
+    statInput.type='number'; statInput.step='0.01';
+    statInput.style.cssText='font-size:15px;padding:3px 6px;border:1px solid #00695c;border-radius:6px;width:80px;font-family:Arial,sans-serif;outline-offset:2px;';
+    statInput.setAttribute('aria-label','Observed test statistic value');
+    statLab.appendChild(statInput); wrap.appendChild(statLab);
     el.parentNode.insertBefore(wrap, el);
 
     var interp = function(xs, ys, v){
@@ -380,6 +388,12 @@ test_dropdown <- function() {
                              'xaxis.range': data.ranges[state.d],
                              shapes: shps, annotations: anns});
       }
+      var inputVal = (state.t === 'both' && dd.symmetric) ? Math.abs(state.b[1]) : state.b[0];
+      statInput.value = inputVal.toFixed(2);
+      var ri = data.ranges[state.d];
+      statInput.min = ri[0].toFixed(2);
+      statInput.max = ri[1].toFixed(2);
+      statInput.step = (state.d === 'z' || state.d === 't') ? '0.01' : '0.1';
     };
 
     // inverse CDF: smallest x with cdf(x) >= p (cdf is increasing)
@@ -397,11 +411,8 @@ test_dropdown <- function() {
       var dd = data.dists[state.d], xs = dd.x, cdf = dd.cdf;
       nx = Math.max(r[0] + 0.02, Math.min(r[1] - 0.02, nx));
       if (state.t === 'right'){
-        // Z/t: the dotted line may not cross the centre (x = 0, the black line)
-        if (dd.symmetric) nx = Math.max(0, nx);
         state.b = [nx];
       } else if (state.t === 'left'){
-        if (dd.symmetric) nx = Math.min(0, nx);
         state.b = [nx];
       } else {
         if (dd.symmetric){
@@ -462,6 +473,10 @@ test_dropdown <- function() {
     var onpick = function(){ state.d = dsel.sel.value; state.t = tsel.sel.value; setDefaults(); redraw(); };
     dsel.sel.addEventListener('change', onpick);
     tsel.sel.addEventListener('change', onpick);
+    statInput.addEventListener('change', function(){
+      var nx = parseFloat(statInput.value);
+      if (!isNaN(nx)){ applyMove(0, nx); redraw(false, 0); }
+    });
     setDefaults(); redraw();
   }
   "
@@ -2223,7 +2238,10 @@ Let $\mu_1$ be the active-recall mean and $\mu_2$ the rereading mean. Test $H_0:
 $$H_0:\mu_1-\mu_2=0 \qquad H_a:\mu_1-\mu_2>0 \quad (\alpha=0.05)$$
 
 <span class="label">Test statistic (no pooling)</span>
-$$t^*=\frac{\bar{x}_1-\bar{x}_2}{\sqrt{s_1^2/n_1+s_2^2/n_2}}=\frac{86.92-84.60}{\sqrt{2.392^2/12+1.506^2/10}}=2.76$$
+$$\begin{aligned}
+t^* &= \frac{\bar{x}_1-\bar{x}_2}{\sqrt{s_1^2/n_1+s_2^2/n_2}} \\[2pt]
+    &= \frac{86.92-84.60}{\sqrt{2.392^2/12+1.506^2/10}} = 2.76
+\end{aligned}$$
 
 <span class="label">p-value</span>
 $$\text{p-value}=P(T_\nu\ge 2.76)=0.0062,\qquad \nu\approx 18.8$$

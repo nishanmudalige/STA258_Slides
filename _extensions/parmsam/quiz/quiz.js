@@ -243,13 +243,15 @@ window.RevealQuiz = function () {
                 }
                 if (isCorrect) {
                   selectedOption.classList.add('correct');
-                  cloneFeedbackElement.textContent = explanation || settings.defaultCorrect;
+                  cloneFeedbackElement.innerHTML = explanation || settings.defaultCorrect;
                   cloneFeedbackElement.style.color = '#27ae60';
+                  if (window.MathJax) window.MathJax.typesetPromise([cloneFeedbackElement]);
                   correctCount++;
                 } else {
                   selectedOption.classList.add('incorrect');
-                  cloneFeedbackElement.textContent = explanation || settings.defaultIncorrect;
+                  cloneFeedbackElement.innerHTML = explanation || settings.defaultIncorrect;
                   cloneFeedbackElement.style.color = '#c0392b';
+                  if (window.MathJax) window.MathJax.typesetPromise([cloneFeedbackElement]);
                 }
               }
 

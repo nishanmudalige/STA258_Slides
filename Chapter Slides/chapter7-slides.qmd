@@ -1411,7 +1411,7 @@ power_overlap(
 ::: {.examplebox}
 A specialty coffee roaster's house espresso has scored a long-run average of **7.0** on a 10-point flavour scale. A new blend is developed, and the roaster will switch only if it truly scores higher. If the new blend's true mean score is $\mu=8.1$, will a 5% test reliably detect the improvement?
 
-A panel of $n=10$ trained graders scores the new blend; from years of calibration, grader scores have $\sigma=1$. Individual scores are assumed to be independent and approximately normally distributed, so $\bar{x}\sim N(\mu,\sigma^2/n)$ exactly.
+A panel of $n=10$ trained graders scores the new blend; from years of calibration, grader scores have $\sigma=1$. Assume the 10 graders' scores are independent draws from the same normal distribution. Under this assumption, the sample mean has the exact distribution $\bar{X}\sim N(\mu,\sigma^2/n)$.
 :::
 
 ::: {.notebox .fragment}
